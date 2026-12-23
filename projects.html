@@ -1,86 +1,177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <link rel="stylesheet" href="style.css">
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Projects - Jadyn</title>
-  </head>
-
-  <body>
-    <header>
-      <h1>Projects</h1>
-
-      <nav>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Jadyn McClaude</title>
+  <meta name="description" content="Explore NFL team data from 2003 to 2023, try the Job Application Tracker, and see how I built this portfolio.">
+  <link rel="icon" href="images/jm.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="fonts/DM-Sans.ttf" type="font/ttf" crossorigin>
+  <script>try { if(localStorage.getItem('jm-theme')==='dark') document.documentElement.dataset.theme='dark' } catch {}</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap header-row">
+      <a class="logo" href="index.html" aria-label="Jadyn McClaude home"><img src="images/jm.svg" width="54" height="36" alt=""></a>
+      <nav id="navigation" aria-label="Main">
         <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
         <a href="about.html">About</a>
-        <a href="projects.html">Projects</a>
       </nav>
+      <div class="tools">
+        <button class="round" id="themeToggle" aria-label="Switch to dark mode"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+        <a class="button ink" href="#contact">Get in touch</a>
+        <button class="round" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Show navigation"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg class="icon x" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
 
-      <button id="themeToggle">Switch to Dark Mode</button>
-    </header>
-
-    <hr>
-
-    <main>
-      <section>
-        <section>
-  <h2>NFL Team Performance Analysis (Capstone Project)</h2>
-
-  <p>
-    This project analyzes NFL team performance from 2003–2023 to determine
-    whether better offensive statistics lead to more wins. I cleaned and prepared
-    the dataset using Python and pandas, then stored the data in a PostgreSQL
-    database.
-  </p>
-
-  <p>
-    I designed a normalized database with multiple tables (teams, seasons, and
-    offensive stats) and used SQL queries to analyze relationships between points,
-    turnovers, and wins. The results showed that teams with stronger offensive
-    performance generally had better records.
-  </p>
-
-  <p>
-    I also built a FastAPI application to access the data and created a Tableau
-    dashboard to visualize trends in team performance.
-  </p>
-
-  <p>
-    <strong>Technologies Used:</strong> Python, pandas, PostgreSQL, SQL, FastAPI, Tableau
-  </p>
-
-  <p>
-    <a href="https://github.com/jadyn7up23/nfl-team-analysis" target="_blank">
-  View Project (GitHub)
-    </a>
-  </p>
-</section>
-      </section>
-
-      <section>
-        <h2>Example Project</h2>
-        <h3>Clash Royale Tracker (Idea)</h3>
-        <p>
-          This section will describe a project idea where I track matchups and show
-          basic stats based on gameplay data.
-        </p>
-      </section>
-    </main>
-
-    <footer>
-      <p>© 2026 Jadyn McClaude</p>
-
-      <p>Email:
-        <a href="mailto:jadynmcclaude109@gmail.com">jadynmcclaude109@gmail.com</a>
-      </p>
-
-      <p>
-        <a href="https://github.com/jadyn7up23" target="_blank">GitHub</a> |
-        <a href="https://www.linkedin.com/in/jadyn-mcclaude" target="_blank">LinkedIn</a>
-      </p>
-    </footer>
-
-    <script src="script.js"></script>
-  </body>
+    <div class="wrap">
+      <div class="page-top">
+        <h1>Projects</h1>
+        <div class="jump" aria-label="Project links">
+          <a href="#nfl">NFL analysis</a><a href="#tracker">Job tracker</a><a href="#portfolio">Portfolio</a>
+        </div>
+      </div>
+      <article id="nfl" class="case">
+        <div class="story">
+          <p class="tag">Data analytics</p>
+          <h2>NFL Team Performance Analysis</h2>
+          <p>As a football player, I wanted to see how much turnovers matter over a full season. I cleaned 672 team records from 2003 to 2023 with pandas, organized them in PostgreSQL, and built a Tableau dashboard to compare scoring, turnovers, and wins.</p>
+          <p>Teams with fewer than 15 turnovers averaged <strong>11.5 wins</strong>. Teams with 35 or more averaged <strong>5.6 wins</strong>. Pick a season to see how that pattern changes.</p>
+          <ul class="stack" aria-label="Tools and technologies"><li>Python</li><li>pandas</li><li>PostgreSQL</li><li>Tableau</li></ul>
+          <a class="button ink" href="https://github.com/jadyn7up23/nfl-team-analysis" aria-label="View NFL Team Performance Analysis on GitHub"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.12-3.05 0 0 .96-.31 3.16 1.18a11.09 11.09 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.73.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.26 5.68.42.36.79 1.06.79 2.14v3.18c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg>View on GitHub</a>
+        </div>
+        <div class="demo">
+          <div class="demo-heading">
+            <h3>Average wins by turnovers</h3>
+            <label><span class="sr-only">Season</span><div class="select"><select id="season"><option>All seasons</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option></select><svg class="icon chevron-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="m6 9 6 6 6-6"/></svg></div></label>
+          </div>
+          <p id="sample-size" class="meta" aria-live="polite"></p>
+          <div id="chart" role="list" aria-label="Average regular season wins by number of turnovers"></div>
+          <p class="axis-label">Turnovers per team per season</p></div>
+      </article>
+      <article id="tracker" class="case">
+        <div class="story">
+          <p class="tag">Full-stack development</p>
+          <h2>Job Application Tracker</h2>
+          <p>When I’m applying for internships, it’s easy to lose track of who I need to follow up with. I built a tracker that keeps the job description, application status, and next important date together.</p>
+          <p>An Express API saves applications to SQLite. The form keeps your entries if a save fails, so you can try again without retyping everything. Try the search and status filters on six fictional applications.</p>
+          <ul class="stack" aria-label="Tools and technologies"><li>JavaScript</li><li>Node.js</li><li>Express</li><li>SQLite</li></ul>
+          <a class="button ink" href="https://github.com/jadyn7up23/Job-Application-Tracker" aria-label="View Job Application Tracker on GitHub"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.12-3.05 0 0 .96-.31 3.16 1.18a11.09 11.09 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.73.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.26 5.68.42.36.79 1.06.79 2.14v3.18c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg>View on GitHub</a>
+        </div>
+        <div class="demo">
+          <div class="demo-heading">
+            <h3>Sample applications</h3><span id="job-count" class="meta" role="status"></span>
+          </div>
+          <div class="filters">
+            <label><span class="sr-only">Search by company or role</span><input type="search" id="search" placeholder="Company or role" autocomplete="off"></label>
+            <label><span class="sr-only">Application status</span><div class="select"><select id="stage"><option>All statuses</option></select><svg class="icon chevron-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="m6 9 6 6 6-6"/></svg></div></label>
+          </div>
+          <div id="jobs"></div></div>
+      </article>
+      <article id="portfolio" class="case">
+        <div class="story">
+          <p class="tag">Web development</p>
+          <h2>Portfolio Website</h2>
+          <p>This is the site you’re on. I wanted someone reading my résumé to be able to explore the NFL data and try the tracker without installing either project.</p>
+          <p>I used HTML for the three pages, CSS Grid and Flexbox for the layouts, and JavaScript for the chart and filters. Try both themes in the preview. The moon or sun in the header changes the whole site.</p>
+          <ul class="stack" aria-label="Tools and technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <a class="button ink" href="https://github.com/jadyn7up23/Portfolio-Website-McClaude" aria-label="View Portfolio Website on GitHub"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.12-3.05 0 0 .96-.31 3.16 1.18a11.09 11.09 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.73.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.26 5.68.42.36.79 1.06.79 2.14v3.18c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg>View on GitHub</a>
+        </div>
+        <div class="demo">
+          <div class="demo-heading">
+            <h3>Homepage preview</h3>
+            <div class="switcher" role="group" aria-label="Preview theme">
+              <button class="mini-button" data-mode="light" aria-pressed="true"><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button>
+              <button class="mini-button" data-mode="dark" aria-pressed="false"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+            </div>
+          </div>
+          <div class="mini" id="sample-site" aria-hidden="true">
+            <div class="mini-head"><img src="images/jm.svg" width="33" height="21" alt=""><i></i><i></i><i></i><b></b></div>
+            <div class="mini-content">
+              <div><span></span>Jadyn McClaude<i></i><i></i><b></b></div>
+              <div class="photo-frame"><img class="portrait" src="images/jadyn-mcclaude.webp" width="300" height="363" loading="lazy" alt="Jadyn McClaude in his Mount St. Joseph football polo"></div>
+            </div>
+          </div></div>
+      </article>
+    </div>
+  </main>
+  <footer id="contact" tabindex="-1">
+    <div class="wrap">
+      <div class="contact-row">
+        <div><h2>Get in touch</h2>
+          <p>I’m looking for internships in data analytics, data engineering, or IT in Cincinnati or San Diego.</p>
+        </div>
+        <div class="email-box">
+          <a href="mailto:jadynmcclaude109@gmail.com">jadynmcclaude109@gmail.com</a>
+          <button class="round" id="copy" aria-label="Copy email address" title="Copy email address"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          <span id="copy-result" role="status"></span>
+        </div>
+      </div>
+      <div class="base-row">
+        <span>© 2026 Jadyn McClaude</span>
+        <div><a href="https://github.com/jadyn7up23">GitHub</a><a href="https://www.linkedin.com/in/jadyn-mcclaude">LinkedIn</a><a href="Jadyn_McClaude_Resume.pdf" data-open-resume aria-haspopup="dialog">Résumé</a></div>
+      </div>
+    </div>
+  </footer>
+  <dialog id="resume" aria-labelledby="resume-title">
+    <div class="resume-reader">
+      <div class="resume-tools">
+        <h2 id="resume-title">Résumé</h2>
+        <a class="button" download="Jadyn_McClaude_Resume.pdf" href="Jadyn_McClaude_Resume.pdf"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download PDF</a>
+        <a class="round" href="#main" data-dismiss aria-label="Close résumé" autofocus><svg class="icon x" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+      </div>
+      <div class="resume-body" tabindex="0" role="region" aria-label="Jadyn McClaude’s résumé">
+        <h3>Jadyn McClaude</h3>
+        <p class="resume-info"><span>Cincinnati, OH</span><a href="mailto:jadynmcclaude109@gmail.com">jadynmcclaude109@gmail.com</a><a href="https://github.com/jadyn7up23">GitHub</a><a href="https://www.linkedin.com/in/jadyn-mcclaude">LinkedIn</a></p>
+        <h4>Education</h4>
+        <p><strong>Mount St. Joseph University</strong> · Cincinnati, OH</p>
+        <p>Bachelor of Science in Computer Science · Expected May 2028</p>
+        <p>Cumulative GPA 3.52 · Student-Athlete, Football · Aug 2024 – Present</p>
+        <p><strong>Coursework</strong> · Database Systems, Data Structures, Software Design, Introduction to Programming (Python)</p>
+        <h4>Experience</h4>
+        <h5>Help Desk Technician</h5>
+        <p>Mount St. Joseph University, Cincinnati, OH · Aug 2025 – Present</p>
+        <ul>
+          <li>Provide Windows, macOS and Office 365 support to 30+ students and faculty each week.</li>
+          <li>Troubleshoot login and device configuration problems to restore access to campus services.</li>
+          <li>Use Media Moves to manage equipment reservations and document laptop checkouts and returns.</li>
+          <li>Track loaner laptops and peripherals so help desk staff can identify available equipment.</li>
+        </ul>
+        <h5>Ramp Agent</h5>
+        <p>GAT Airline Ground Support, San Diego, CA · Jun 2025 – Aug 2025</p>
+        <ul><li>Guided aircraft to and from gates and loaded baggage and cargo under tight departure deadlines.</li></ul>
+        <h4>Technical skills</h4>
+        <p><strong>User support</strong> · Windows, macOS, Office 365, account access, device configuration</p>
+        <p><strong>IT operations</strong> · Media Moves ticketing, equipment reservations, inventory tracking</p>
+        <p><strong>Development</strong> · Python, SQL, JavaScript, PostgreSQL, SQLite, Git, GitHub, VS Code</p>
+        <h4>Technical projects</h4>
+        <h5><a href="https://github.com/jadyn7up23/Job-Application-Tracker">Job Application Tracker</a></h5>
+        <p>JavaScript, Node.js, Express, SQLite · Dec 2026</p>
+        <ul>
+          <li>Connected a JavaScript web app to SQLite through an Express REST API so users could save application details and track upcoming interviews, deadlines and follow-ups.</li>
+          <li>Prevented duplicate submissions and kept form entries intact when a save failed.</li>
+          <li>Checked API responses, database persistence and error recovery with 39 automated tests.</li>
+        </ul>
+        <h5><a href="https://github.com/jadyn7up23/nfl-team-analysis">NFL Team Performance Analysis</a></h5>
+        <p>Python, SQL, PostgreSQL, Tableau · May 2026</p>
+        <ul>
+          <li>Cleaned 672 records from 21 NFL seasons in pandas and stored them in three linked PostgreSQL tables.</li>
+          <li>Connected FastAPI to PostgreSQL so users could retrieve season statistics by team name.</li>
+          <li>Built a Tableau dashboard to compare scoring, turnovers and wins across all 32 teams.</li>
+        </ul>
+        <h5><a href="https://github.com/jadyn7up23/Portfolio-Website-McClaude">Personal Portfolio Website</a></h5>
+        <p>HTML, CSS, JavaScript, GitHub Pages · May 2026</p>
+        <ul>
+          <li>Built and published a three-page site to present the NFL analysis and link to its source code. Used CSS Flexbox for page layouts and JavaScript to switch between light and dark modes.</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+</body>
 </html>
